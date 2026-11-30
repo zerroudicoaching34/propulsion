@@ -11,18 +11,18 @@ const OUT = path.resolve(arg('out', 'captures')), W = +arg('width', 1920), H = +
 const only = arg('only', '')
 
 const SHOTS = [
-  { id: '01-vue-aerienne-A', cfg: 'A', view: {}, p: [26, 22, 30], t: [8, 0, 9.5], fov: 38 },
+  { id: '01-vue-aerienne-A', cfg: 'A', view: {}, p: [19, 16, 23], t: [8, 0, 9.5], fov: 40 },
   { id: '02-vue-dessus-A', cfg: 'A', view: { clearances: true }, p: [8, 34, 8.66], t: [8, 0, 8.64], fov: 32 },
   { id: '03-lower-body-lab', cfg: 'A', view: {}, p: [6.7, 2.6, 4.9], t: [3.6, 0.6, 9.5], fov: 55 },
   { id: '04-chest-back-lab', cfg: 'A', view: {}, p: [5.2, 2.4, 16.2], t: [8.6, 0.6, 11.5], fov: 55 },
   { id: '05-performance-ergometres', cfg: 'A', view: {}, p: [10.4, 2.5, 6.0], t: [14.2, 0.6, 11.5], fov: 58 },
   { id: '06-charges-libres', cfg: 'A', view: {}, p: [5.2, 2.2, 14.4], t: [0.3, 1.0, 10.5], fov: 58 },
-  { id: '07-entree-escalier', cfg: 'A', view: { ceiling: true }, p: [8.6, 1.7, 13.6], t: [12.5, 1.0, 16.2], fov: 62 },
+  { id: '07-entree-escalier', cfg: 'A', view: { ceiling: true }, p: [9.6, 1.75, 12.2], t: [11.6, 1.2, 16.2], fov: 64 },
   { id: '08-vestiaire', cfg: 'A', view: { ceiling: true }, p: [7.9, 1.65, 3.75], t: [6.4, 1.0, 0.8], fov: 72 },
-  { id: '09-propulsion-academy', cfg: 'A', view: { ceiling: true }, p: [3.1, 1.75, 3.7], t: [4.2, 1.0, 0.3], fov: 72 },
+  { id: '09-propulsion-academy', cfg: 'A', view: { ceiling: true }, p: [5.6, 1.7, 3.55], t: [3.9, 0.9, 0.6], fov: 72 },
   { id: '10-occupation-4-coachs-4-clients', cfg: 'A', view: { people: 'coaching' }, p: [-4, 14, 22], t: [7, 0, 10], fov: 40 },
   { id: '11-configuration-C-groupe', cfg: 'C', view: { people: 'group10', clearances: true }, p: [-4, 14, 22], t: [7, 0, 10], fov: 40 },
-  { id: '12-vue-eclatee', cfg: 'A', view: { exploded: true }, p: [28, 18, 28], t: [8, 2, 9], fov: 40 },
+  { id: '12-vue-eclatee', cfg: 'A', view: { exploded: true }, p: [21, 15, 22], t: [8, 2, 9], fov: 42 },
   { id: '13-exterieur', cfg: 'A', view: { exterior: true }, p: [26, 3, 34], t: [9, 1.5, 15], fov: 40 },
 ]
 
