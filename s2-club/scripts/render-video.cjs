@@ -21,7 +21,7 @@ const total = Math.round(DURATION * FPS)
 
 async function worker(id, from, to) {
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
-  const page = await browser.newPage({ viewport: { width: W, height: H } })
+  const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 })
   await page.addInitScript((q) => localStorage.setItem('s2-club-v1', JSON.stringify({ state: { view: { ceiling: false, roof: false, partitions: true, clearances: false, labels: false, exploded: false, exterior: false, people: 'none', eyeHeight: 1.65, quality: q } }, version: 0 })), QUALITY)
   await page.goto(URL, { waitUntil: 'load' })
   await page.waitForFunction(() => window.__s2, null, { timeout: 90000 })
@@ -32,12 +32,11 @@ async function worker(id, from, to) {
   await page.waitForTimeout(5000)
   await page.evaluate(() => window.__s2.manual(true))
   await page.waitForTimeout(500)
-  await page.addStyleTag({ content: '[data-ui="panel-open"]{display:none!important}' })
   for (let f = from; f < to; f++) {
     const file = path.join(FRAMES, `${String(f).padStart(5, '0')}.jpg`)
     if (fs.existsSync(file)) continue
-    await page.evaluate((t) => window.__s2.frame(t), f / FPS)
-    await page.screenshot({ path: file, type: 'jpeg', quality: 90, timeout: 120000 })
+    const url = await page.evaluate((t) => window.__s2.frameImage(t, 0.92), f / FPS)
+    fs.writeFileSync(file, Buffer.from(url.split(',')[1], 'base64'))
     if (f % 48 === 0) console.log(`[w${id}] ${f}/${total}`)
   }
   await browser.close()

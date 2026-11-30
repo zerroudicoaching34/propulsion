@@ -19,6 +19,9 @@ export function ConfigsPanel() {
   const quotes = useStore((s) => s.quotes)
   const { b } = useDerived()
   const [name, setName] = useState('')
+  const [armed, setArmed] = useState<string | null>(null)
+  const [renaming, setRenaming] = useState<string | null>(null)
+  const [msg, setMsg] = useState('')
   const file = useRef<HTMLInputElement>(null)
   const rows = useMemo(() => configs.map((c) => {
     const a = analyse(b, c)
@@ -32,7 +35,8 @@ export function ConfigsPanel() {
       const c = j.configuration ?? j
       if (!Array.isArray(c.items)) throw new Error('format')
       importConfig({ ...c, name: `${c.name ?? 'Import'} (import)` })
-    } catch { alert('Fichier JSON non reconnu.') }
+      setMsg('Configuration importée.')
+    } catch { setMsg('Fichier JSON non reconnu : exportez-le depuis cette application (format s2-club).') }
   }
   return (
     <div>
@@ -82,18 +86,22 @@ export function ConfigsPanel() {
           <button className="btn btn-gold" onClick={() => { duplicate(name || `Variante de ${active.name}`); setName('') }}>Sauvegarder sous</button>
         </div>
         <div className="mt-1 flex flex-wrap gap-1">
-          {!active.builtin && <button className="btn" onClick={() => { const n = prompt('Nouveau nom', active.name); if (n) rename(active.id, n) }}>Renommer</button>}
-          {!active.builtin && <button className="btn" onClick={() => confirm('Supprimer cette configuration ?') && del(active.id)}>Supprimer</button>}
-          {active.builtin && <button className="btn" onClick={() => confirm('Réinitialiser cette configuration ?') && reset(active.id)}>Réinitialiser le plan</button>}
+          {!active.builtin && (renaming === null
+            ? <button className="btn" onClick={() => setRenaming(active.name)}>Renommer</button>
+            : <span className="flex gap-1"><input id="cfg-rename" className="field" value={renaming} onChange={(e) => setRenaming(e.target.value)} /><button className="btn btn-gold" onClick={() => { if (renaming.trim()) rename(active.id, renaming.trim()); setRenaming(null) }}>OK</button></span>)}
+          {!active.builtin && <button className={`btn ${armed === 'del' ? '!border-red-400 text-red-300' : ''}`} onClick={() => { if (armed === 'del') { del(active.id); setArmed(null) } else setArmed('del') }}>{armed === 'del' ? 'Confirmer la suppression' : 'Supprimer'}</button>}
+          {active.builtin && <button className={`btn ${armed === 'reset' ? '!border-red-400 text-red-300' : ''}`} onClick={() => { if (armed === 'reset') { reset(active.id); setArmed(null) } else setArmed('reset') }}>{armed === 'reset' ? 'Confirmer la réinitialisation' : 'Réinitialiser le plan'}</button>}
         </div>
       </Section>
       <Section title="Export / import JSON">
         <div className="flex flex-wrap gap-1">
           <button className="btn btn-gold" onClick={() => exportJSON(active)}>Exporter {active.short} (JSON)</button>
           <button className="btn" onClick={() => download('s2-toutes-configurations.json', JSON.stringify({ format: 's2-club/bundle@1', building, configurations: configs }, null, 2))}>Tout exporter</button>
+          <button className="btn" onClick={async () => { try { await navigator.clipboard.writeText(JSON.stringify({ format: 's2-club/configuration@1', building, configuration: active }, null, 2)); setMsg('JSON copié dans le presse-papiers.') } catch { setMsg('Copie refusée par le navigateur : utilisez « Exporter ».') } }}>Copier le JSON</button>
           <button className="btn" onClick={() => file.current?.click()}>Importer…</button>
           <input ref={file} type="file" accept="application/json" className="hidden" onChange={(e) => e.target.files?.[0] && onImport(e.target.files[0])} />
         </div>
+        {msg && <p className="mt-1 text-[11px] text-gold">{msg}</p>}
         <Note>Les configurations sont sauvegardées automatiquement dans ce navigateur. Le JSON contient les paramètres du bâtiment et la position de chaque équipement (centre x, z en mètres, rotation en degrés).</Note>
       </Section>
     </div>

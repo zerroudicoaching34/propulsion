@@ -15,7 +15,10 @@ npm run preview      # sert dist/ sur http://localhost:4173
 npm test             # tests du moteur géométrique (15 tests)
 npm run analyse      # synthèse en ligne de commande des 3 configurations
 npm run analyse -- --map A   # carte ASCII de la configuration A
+npm run standalone   # un seul fichier HTML autonome (JS, CSS et polices intégrés) : dist/s2-club-standalone.html
 ```
+
+La version autonome s'ouvre par simple double-clic, sans serveur, et peut être envoyée telle quelle (≈ 2,7 Mo).
 
 Node 20+ requis. Navigateur avec WebGL 2 (Chrome, Edge, Safari, Firefox récents).
 
@@ -121,10 +124,10 @@ tests/engine.test.ts   ← tests du moteur
 
 ```bash
 npm run build && npx vite preview --port 4173 &
-node scripts/render-video.cjs --out captures/s2-visite.mp4 --fps 30 --width 1920 --height 1080 --workers 2 --quality high
+npm run render:video     # ou : node scripts/render-video.cjs --fps 30 --width 1920 --height 1080 --quality high
 ```
 
-Le script nécessite Playwright (Chromium) et FFmpeg.
+Le script pilote la cinématique image par image (`window.__s2.frameImage`) : il lit directement le canvas WebGL et compose les bandes et les titres. Le résultat est identique quelle que soit la puissance de la machine. Il nécessite Playwright (Chromium) et FFmpeg.
 
 ## Points à faire vérifier par des professionnels (1er étage)
 

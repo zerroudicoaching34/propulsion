@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useDerived } from '../../state/derived'
 import { useStore } from '../../state/store'
 import { download, Note, Section, Toggle } from '../common'
@@ -29,6 +30,7 @@ export function PlanPanel() {
   const view = useStore((s) => s.view)
   const setView = useStore((s) => s.setView)
   const { cfg } = useDerived()
+  const [msg, setMsg] = useState('')
   return (
     <div>
       <Section title="Plan architectural coté">
@@ -50,8 +52,11 @@ export function PlanPanel() {
       <Section title="Exports">
         <div className="flex flex-wrap gap-1">
           <button className="btn btn-gold" onClick={() => exportSVG(`plan-s2-${cfg.short}.svg`)}>Exporter le plan (SVG)</button>
+          <button className="btn" onClick={async () => { const s = svgString(); try { if (s) { await navigator.clipboard.writeText(s); setMsg('SVG copié dans le presse-papiers.') } } catch { setMsg('Copie refusée par le navigateur.') } }}>Copier le SVG</button>
           <button className="btn" onClick={exportPDF}>Imprimer / PDF (A3)</button>
         </div>
+        {msg && <p className="mt-1 text-[11px] text-gold">{msg}</p>}
+        <p className="mt-1 text-[10px] text-ivory/50">Dans l’aperçu Claude, les téléchargements et l’impression sont bloqués : utilisez « Copier », ou lancez l’application en local (README).</p>
         <Note>Maquette d’étude : ce plan n’est pas un plan d’exécution ni un document réglementaire (ERP, PMR, structure) — à faire valider par un architecte et un bureau de contrôle.</Note>
       </Section>
     </div>

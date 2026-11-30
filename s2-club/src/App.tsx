@@ -46,7 +46,7 @@ function TopBar() {
     <div className="pointer-events-auto flex items-center gap-1 overflow-x-auto rounded-xl border border-gold/25 bg-[#120e18]/85 px-2 py-1.5 backdrop-blur-md panel-scroll">
       <div className="flex items-center gap-2 pr-2">
         <Monogram />
-        <div className="hidden leading-tight lg:block">
+        <div className="hidden leading-tight xl:block">
           <div className="text-[11px] font-semibold tracking-[.18em]">SMART &amp; STRONG</div>
           <div className="text-[9px] tracking-[.2em] text-gold">PRIVATE MEMBERS CLUB</div>
         </div>

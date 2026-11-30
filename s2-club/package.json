@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host",
     "test": "vitest run",
-    "analyse": "tsx scripts/analyse.ts"
+    "analyse": "tsx scripts/analyse.ts",
+    "standalone": "vite build && node scripts/inline-build.cjs dist/s2-club-standalone.html",
+    "render:video": "node scripts/render-video.cjs --out captures/s2-visite-cinematique.mp4 --fps 24 --width 1280 --height 720 --workers 2"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
